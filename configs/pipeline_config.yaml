@@ -1,0 +1,35 @@
+pipeline:
+  name: ec-omnicanal-propensity
+  version: "1.0.0"
+
+data:
+  gdrive_folder_id: "1a83rc3ZuuEn-kVqlizoRiT9hJM2M3Hbw"
+  raw_dir: "./data/raw"
+  chunk_size: 50000          # filas por batch en insert
+  train_cutoff: 20230101     # particiones < cutoff → train
+  test_start: 20230101       # particiones >= cutoff → test
+
+features:
+  categorical:
+    - grp_campecs06m
+    - ent_1erlntcrallsfm01
+    - seg_un
+  id_cols:
+    - partition_name
+    - tip_doc
+    - key_value
+    - codunicocli
+    - fch_creacion
+    - p_fecinformacion
+  target: target
+  offer_col: monto
+
+preprocessing:
+  imputer_strategy_numeric: median
+  imputer_strategy_categorical: most_frequent
+  scaler: standard
+
+postprocessing:
+  margin_factor: 0.30          # margen asumido para TLV
+  propensity_threshold: 0.50   # umbral para segmentación
+  tlv_percentile: 50           # percentil para umbral de TLV alto/bajo

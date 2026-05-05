@@ -1,0 +1,9 @@
+monitoring:
+  reference_data_source: processed.train_reference   # tabla en Postgres
+  reports_dir: ./reports/monitoring
+  drift_thresholds:
+    psi: 0.20           # Population Stability Index — alerta si > 0.20
+    wasserstein: 0.10   # distancia Wasserstein para numéricas
+    share_drifted_features: 0.30  # alerta si >30% de features driftan
+  schedule:
+    frequency: monthly  # para referencia en producción

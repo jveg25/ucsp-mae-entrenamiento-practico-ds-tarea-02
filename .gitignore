@@ -1,0 +1,77 @@
+# =========================
+# Seguridad y Credenciales
+# =========================
+.env
+.env.*
+secrets/
+!secrets/.gitkeep
+*.json
+!pyproject.json
+
+# =========================
+# Datos
+# =========================
+data/
+*.csv
+*.dat
+*.parquet
+*.xlsx
+# SQL dumps/exports (no los scripts de infraestructura)
+*_dump.sql
+*_backup.sql
+
+# =========================
+# Machine Learning & MLflow
+# =========================
+mlruns/
+mlartifacts/
+*.pkl
+*.model
+*.xgb
+*.joblib
+*.onnx
+reports/
+
+# =========================
+# Python & Entornos
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.uv/
+
+# =========================
+# Docker volumes
+# =========================
+postgres_data/
+minio_data/
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# Notebooks output
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# OS & IDEs
+# =========================
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
