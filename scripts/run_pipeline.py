@@ -104,15 +104,21 @@ def train(
     num_cols, cat_cols = get_feature_cols(X_train_raw)
     logger.info(f"Features: {len(num_cols)} numéricas + {len(cat_cols)} categóricas")
 
-    # ── Búsqueda de hiperparámetros ────────────────────────────────────────────
+    # ── Búsqueda de hiperparámetros (muestra 20% para velocidad) ──────────────
     from src.training.tuner import run_study
     search_space = mod_cfg["optuna"]["search_space"]
     trials = n_trials or mod_cfg["optuna"]["n_trials"]
 
-    logger.info(f"Iniciando Optuna HPO: {trials} trials, {mod_cfg['optuna']['cv_folds']} folds CV")
+    hpo_sample = mod_cfg["optuna"].get("hpo_sample_frac", 0.20)
+    X_hpo = X_train_raw.sample(frac=hpo_sample, random_state=42)
+    y_hpo = y_train.loc[X_hpo.index].values
+    logger.info(
+        f"HPO sobre muestra {hpo_sample:.0%}: {len(X_hpo):,} filas | "
+        f"{trials} trials | {mod_cfg['optuna']['cv_folds']} folds CV"
+    )
     study, best_params = run_study(
-        X=X_train_raw.values,
-        y=y_train.values,
+        X=X_hpo,
+        y=y_hpo,
         search_space=search_space,
         n_trials=trials,
         cv_folds=mod_cfg["optuna"]["cv_folds"],

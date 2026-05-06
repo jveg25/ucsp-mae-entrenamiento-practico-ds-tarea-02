@@ -79,13 +79,7 @@ SELECT
     p_fecinformacion,
     target
 FROM raw.ec_omnicanal
-WHERE batch_id = (
-    SELECT batch_id FROM raw.ingestion_log
-    WHERE status = 'success'
-    ORDER BY finished_at DESC
-    LIMIT 1
-)
-AND p_fecinformacion {operator} :cutoff
+WHERE p_fecinformacion {operator} :cutoff
 """
 
 

@@ -32,7 +32,7 @@ def _suggest_params(trial: optuna.Trial, search_space: dict) -> dict:
 
 def _objective(
     trial: optuna.Trial,
-    X: np.ndarray,
+    X: "pd.DataFrame",
     y: np.ndarray,
     search_space: dict,
     cv_folds: int,
@@ -46,7 +46,7 @@ def _objective(
     auc_scores: list[float] = []
 
     for fold, (train_idx, val_idx) in enumerate(skf.split(X, y)):
-        X_tr, X_val = X[train_idx], X[val_idx]
+        X_tr, X_val = X.iloc[train_idx], X.iloc[val_idx]  # DataFrame slicing preserva column names
         y_tr, y_val = y[train_idx], y[val_idx]
 
         preprocessor = build_preprocessor(num_cols, cat_cols)
@@ -78,7 +78,7 @@ def _objective(
 
 
 def run_study(
-    X: np.ndarray,
+    X: "pd.DataFrame",
     y: np.ndarray,
     search_space: dict,
     n_trials: int,

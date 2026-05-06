@@ -9,11 +9,12 @@ model:
   seed: 42
 
 optuna:
-  n_trials: 100
+  n_trials: 30
   direction: maximize
   metric: roc_auc
-  cv_folds: 5
-  timeout_seconds: 3600       # máx 1 hora de búsqueda
+  cv_folds: 3
+  timeout_seconds: 1800       # máx 30 min de búsqueda
+  hpo_sample_frac: 0.20       # muestra para HPO (modelo final usa 100%)
 
   search_space:
     n_estimators:

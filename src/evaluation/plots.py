@@ -13,7 +13,7 @@ from sklearn.metrics import roc_curve
 
 def plot_roc_curve(y_true: np.ndarray, y_score: np.ndarray, output_dir: Path) -> Path:
     fpr, tpr, _ = roc_curve(y_true, y_score)
-    auc = float(np.trapz(tpr, fpr))
+    auc = float(np.trapezoid(tpr, fpr))
 
     fig, ax = plt.subplots(figsize=(7, 6))
     ax.plot(fpr, tpr, lw=2, label=f"AUC = {auc:.4f}")

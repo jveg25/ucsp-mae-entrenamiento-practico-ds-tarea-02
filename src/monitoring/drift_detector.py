@@ -7,9 +7,9 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pandas as pd
-from evidently import ColumnMapping
-from evidently.metric_preset import DataDriftPreset, TargetDriftPreset
-from evidently.report import Report
+from evidently.legacy.pipeline.column_mapping import ColumnMapping
+from evidently.legacy.metric_preset import DataDriftPreset, TargetDriftPreset
+from evidently.legacy.report import Report
 from loguru import logger
 from sqlalchemy import Engine, text
 
@@ -19,11 +19,6 @@ def _load_reference(engine: Engine, train_cutoff: int) -> pd.DataFrame:
     query = text("""
         SELECT * FROM raw.ec_omnicanal
         WHERE p_fecinformacion < :cutoff
-          AND batch_id = (
-              SELECT batch_id FROM raw.ingestion_log
-              WHERE status = 'success'
-              ORDER BY finished_at DESC LIMIT 1
-          )
         LIMIT 100000
     """)
     return pd.read_sql(query, engine, params={"cutoff": train_cutoff})
@@ -34,11 +29,6 @@ def _load_current(engine: Engine, train_cutoff: int) -> pd.DataFrame:
     query = text("""
         SELECT * FROM raw.ec_omnicanal
         WHERE p_fecinformacion >= :cutoff
-          AND batch_id = (
-              SELECT batch_id FROM raw.ingestion_log
-              WHERE status = 'success'
-              ORDER BY finished_at DESC LIMIT 1
-          )
     """)
     return pd.read_sql(query, engine, params={"cutoff": train_cutoff})
 
